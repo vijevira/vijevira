@@ -2,7 +2,7 @@
 title: "All Projects"
 description: "A complete, always-current index of every project — Apsona, Pratishthan payment systems, and personal builds — plus deep dives into each one."
 pubDate: "July 11 2026"
-updatedDate: "2026-10-03"
+updatedDate: "2026-12-31"
 heroImage: "/projects-all-projects.svg"
 pinned: true
 hidePubDate: true
@@ -144,16 +144,15 @@ A full-featured **Jira-like project management platform** built as a TypeScript 
 ---
 
 ### [Chhakkadi – Multiplayer Card Game Platform](/projects/personal/chhakkadi-game/)
-**May 2026**
+**May 2026 – Present**
 
-A **real-time multiplayer card game platform** supporting three classic Indian trick-taking games.
+A **real-time multiplayer card game platform** supporting four classic Indian trick-taking games across web, PWA, CrazyGames, and native Android.
 
-- Built **Chhakkadi** (6-player team game), **Dehla Pakad** (4-player, dynamic trump), and **Call Break** (4-player individual bidding).
-- Server-authoritative game logic with full rule enforcement: bidding, trump selection, trick resolution, scoring, and Gulam/Raja mechanics.
-- **Bot player support** via BotPlayer so games can start without a full lobby.
-- Dual deployment support: traditional Express + Socket.IO (Railway) and edge-native **Cloudflare Durable Objects** for stateful WebSocket rooms.
-- **Android app** (Capacitor) with push notifications — live on [Google Play](https://play.google.com/store/apps/details?id=in.endra.chhakkadi).
-- **Tech:** React, Vite, Socket.IO, Node.js, Express, Cloudflare Durable Objects, Capacitor.
+- Built **Chhakkadi** (6-player teams), **29 / Twenty-Nine** (4-player partnership with Keep/Challenge bidding, 7th-card hidden trump, Double/Redouble, Auto-Pair, One Hand, and 29 profile stats), **Dehla Pakad** (4-player, dynamic trump), and **Call Break** (4-player individual bidding).
+- **Play Online quick matchmaking** via sharded Cloudflare Durable Objects (`MatchmakerDO` + `RoomDO`), 15s auto bot-fill, mid-game bot replacement, and **Viewer Mode** for spectators.
+- **Native Android rewrite** (`android-native/`, Kotlin & Jetpack Compose) replacing Capacitor — executes the exact same `cf-server/src/game/*.js` engines inside an embedded **QuickJS** runtime so online and offline rules never drift, live on [Google Play](https://play.google.com/store/apps/details?id=in.endra.chhakkadi).
+- **WebRTC voice chat** (Opus tuning & speaking indicators), hold-to-zoom cards, round/trick burst animations, 4-colour deck option, landscape tablet layouts, and static SEO rules pages.
+- **Tech:** React 18, Vite, Kotlin, Jetpack Compose, QuickJS, Cloudflare Workers, Cloudflare Durable Objects, WebSockets, WebRTC.
 
 ---
 
@@ -244,11 +243,11 @@ A **P2P watch party and video calling app** for small groups — camera, mic, sc
 
 A **WhatsApp-style messenger** with end-to-end encrypted chats and media, plus peer-to-peer voice and video calls, on the web and Android.
 
-- **E2EE in the browser:** ECDH key pairs per device, HKDF-SHA256 key derivation, AES-256-GCM for messages, photos, voice notes and video — the server only ever sees ciphertext.
-- 1:1 and group chats with read receipts, replies, reactions, edits, pinned and starred messages.
-- **P2P voice and video calls** with screen sharing, reusing BlindParty's signaling server.
-- Android app (Capacitor) with biometric lock, body-less push notifications, and foreground services that keep calls alive in the background.
-- **Tech:** React, Vite, Web Crypto API, WebRTC, WebSocket, Capacitor, Node.js, Prisma, PostgreSQL.
+- **E2EE on device:** ECDH key pairs, HKDF-SHA256 key derivation, AES-256-GCM, group sender keys, and optional E2EE PIN backup — the server only relays ciphertext.
+- 1:1 and group chats with live presence, blue-tick receipts, live Markdown formatting, replies, reactions, edits, pinned/starred messages, and admin group deletion.
+- **P2P voice and video calls** with screen sharing and Picture-in-Picture, reusing BlindParty's signaling server.
+- **Native Android rewrite** (`android-native/`, Kotlin & Jetpack Compose, v2.1.5) with biometric/PIN App Lock, `VISIBILITY_PRIVATE` redacted notifications, **View-Once** `FLAG_SECURE` + screenshot protection, and silent OTA push updates.
+- **Tech:** React, Vite, Web Crypto API, WebRTC, Kotlin, Jetpack Compose, Room, Node.js, Prisma, PostgreSQL.
 - **Deployed:** Cloudflare Workers · [chat.endra.in](https://chat.endra.in) · Android on [Google Play](https://play.google.com/store/apps/details?id=in.endra.blindchat) (alpha testing).
 
 ---
@@ -278,6 +277,74 @@ An **automated greeting platform** that sends birthday and anniversary wishes fr
 - AI wish generator, AI gift suggestions, and `.ics` calendar feed/import; channel credentials encrypted at rest with AES-256-GCM.
 - **Tech:** React, Vite, TypeScript, TailwindCSS, Node.js, Express, Prisma, PostgreSQL, Socket.IO, Docker.
 - **Deployed:** [wishly.cc.cd](https://wishly.cc.cd)
+
+---
+
+### [EndraEcho – Personal Android AI Reply Bubble](/projects/personal/endraecho/)
+**Oct 2026 – Nov 2026**
+
+A **personal, sideloaded Android AI assistant** (v1.4.0) with a floating ✨ reply bubble across 20+ chat apps, encrypted cross-app contact memory, and a Calendar & Plans tracker.
+
+- Reads open chats via Accessibility and notifications, suggesting 3 context-aware replies (short, warm, playful), intent pills, draft polishing, and native voice transcripts.
+- **Cross-app memory & Plans:** Links handles per person across WhatsApp, Instagram, Telegram, and dual accounts in **Room + SQLCipher**, and extracts chat-agreed meetups with deduplicated alerts.
+- **Privacy & opt-in auto-reply:** `UserDraftTracker` prevents replies to your own messages, banking apps are excluded, and OTPs/UPI/card numbers are masked locally before calling Groq/Gemini.
+- **Tech:** Kotlin, Jetpack Compose, AccessibilityService, Room, SQLCipher, Android Keystore, Groq, Gemini.
+
+---
+
+### [OmniChat – Multi-Model AI Chat](/projects/personal/omnichat/)
+**Oct 2026**
+
+A **serverless AI chat web app** deployed on Cloudflare Workers supporting **500+ models** across OpenAI, Anthropic, Google Gemini, DeepSeek, Meta Llama, Mistral, and xAI.
+
+- Instant in-browser model switching, live token streaming, collapsible reasoning traces, and cross-device sync via Puter KV.
+- **Tech:** TypeScript, Cloudflare Workers, Puter.js.
+- **Deployed:** [chat.vijevira.in](https://chat.vijevira.in)
+
+---
+
+### [EndraFocus – Minimalist Android Focus Launcher](/projects/personal/endrafocus/)
+**Oct 2026**
+
+A **minimalist Android home-screen replacement** designed around *"Answer everyone. Open nothing."*
+
+- Captures incoming messaging notifications into an encrypted on-device unified inbox (**Room + SQLCipher**) with quick replies so you don't get pulled into social feeds.
+- Tiered friction and intentional app-open delays, sub-350ms HOME cold draw, and zero background wakelocks.
+- **Tech:** Kotlin, Jetpack Compose, Room, SQLCipher, Hilt, WorkManager.
+
+---
+
+### [Endroid – Android Supervision & Remote Control](/projects/personal/endroid/)
+**Oct 2026 – Dec 2026**
+
+A **private multi-module Android supervision and spare-device remote control platform** (v1.3.3) built for unattended devices and family safety.
+
+- **30fps remote control & capture:** `ARGB_8888` fullscreen streaming, touch/swipe/key injection via `AccessibilityService` over a WebRTC DataChannel, plus 1-tap screenshots, live camera capture, and on-demand GPS check-ins.
+- **Curfews, filters & mandatory 2FA:** Custom app/web curfews, per-device installed-APK notification filters persisted in relay SQLite, TOTP/email 2FA, and an E2EE (`AES-256-GCM`) TypeScript WebSocket relay.
+- **Tech:** Kotlin, Jetpack Compose, DevicePolicyManager, AccessibilityService, WebRTC, TypeScript, SQLite, WebSockets.
+
+---
+
+### [ClosrParty – A Party of Two](/projects/personal/closrparty/)
+**Nov 2026 – Present**
+
+A **private long-distance couples Android app and web companion** (v2.5.1) uniting E2EE chat, live walkie-talkie, Doodle Studio, Watch & Listen Together, 14 games, and a Memory Vault.
+
+- **Doodle Studio & Glance widgets:** 16 papers, custom brushes, mirror mode, received-doodle edits, fingerprint/kiss quick stamps, and live home-screen widgets (Doodle, Countdown, Two Skies).
+- **Separate Watch & Listen Together rooms**, 14 games for two (plus browser guest links), live location (15m/1h/8h), and timezone/sleep-aware delivery policies.
+- **Tech:** Kotlin, Jetpack Compose, Glance Widgets, TypeScript, Node.js, PostgreSQL, WebSockets, Firebase.
+- **Deployed:** [closr.party](https://closr.party) · [app.closr.party](https://app.closr.party)
+
+---
+
+### [2026: Built with AI – Year in Review](/projects/personal/year-in-review-2026/)
+**Dec 2026**
+
+A **self-contained static interactive Year in Review** ("Spotify Wrapped for a developer") showcasing 17 personal projects shipped in 2026.
+
+- Monthly Git commit heatmap, `git log` timeline rail, 3D prompt-flip cards (tap + keyboard accessible), and zero frameworks or trackers.
+- **Tech:** Vanilla HTML5, CSS3, Vanilla JavaScript, Cloudflare Pages.
+- **Deployed:** [2026.vijevira.in](https://2026.vijevira.in)
 
 ---
 

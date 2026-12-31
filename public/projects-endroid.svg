@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#172330"/>
+      <stop offset="100%" stop-color="#090e14"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="200" rx="220" ry="150" fill="url(#glow)" filter="url(#blur)"/>
+
+  <!-- Controller & Managed Device connected via E2EE relay -->
+  <rect x="210" y="128" width="110" height="150" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8"/>
+  <text x="265" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#67e8f9">PDroid</text>
+  <text x="265" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#94a3b8">Cockpit</text>
+
+  <line x1="325" y1="203" x2="475" y2="203" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="355" y="186" width="90" height="32" rx="16" fill="#0b1f29" stroke="#22d3ee"/>
+  <text x="400" y="206" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#a5f3fc">E2EE WebRTC</text>
+
+  <rect x="480" y="128" width="110" height="150" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="535" y="198" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6ee7b7">CDroid</text>
+  <text x="535" y="218" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#94a3b8">Managed</text>
+
+  <text x="400" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui" font-size="30" font-weight="700" fill="#f0fdfa">Endroid</text>
+  <text x="400" y="390" text-anchor="middle" font-family="'Segoe UI', system-ui" font-size="13" fill="#94a3b8">Private Android remote control &amp; safety platform · Zero-trust relay</text>
+</svg>

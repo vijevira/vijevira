@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#2b1738"/>
+      <stop offset="100%" stop-color="#0f0917"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="200" rx="230" ry="150" fill="url(#glow)" filter="url(#blur)"/>
+
+  <!-- Paired rings -->
+  <g fill="none" stroke-width="4">
+    <circle cx="355" cy="185" r="56" stroke="#fb7185" stroke-opacity="0.85"/>
+    <circle cx="445" cy="185" r="56" stroke="#c084fc" stroke-opacity="0.85"/>
+  </g>
+  <!-- Center heart -->
+  <path d="M400 205 l-16 -16 a10 10 0 0 1 16 -12 a10 10 0 0 1 16 12 z" fill="#fda4af"/>
+  <!-- Feature chips -->
+  <g font-family="'Segoe UI', system-ui" font-size="12" fill="#e2e8f0" text-anchor="middle">
+    <rect x="210" y="274" width="88" height="28" rx="14" fill="#1e1229" stroke="#fb7185" stroke-opacity="0.45"/><text x="254" y="292">Talk</text>
+    <rect x="308" y="274" width="88" height="28" rx="14" fill="#1e1229" stroke="#c084fc" stroke-opacity="0.45"/><text x="352" y="292">Draw</text>
+    <rect x="406" y="274" width="88" height="28" rx="14" fill="#1e1229" stroke="#fb7185" stroke-opacity="0.45"/><text x="450" y="292">Watch</text>
+    <rect x="504" y="274" width="88" height="28" rx="14" fill="#1e1229" stroke="#c084fc" stroke-opacity="0.45"/><text x="548" y="292">Play</text>
+  </g>
+  <text x="400" y="362" text-anchor="middle" font-family="'Segoe UI', system-ui" font-size="30" font-weight="700" fill="#fdf2f8">ClosrParty</text>
+  <text x="400" y="390" text-anchor="middle" font-family="'Segoe UI', system-ui" font-size="13" fill="#94a3b8">A party of two · Walkie-talkie, doodles, watch party &amp; Memory Vault</text>
+</svg>
