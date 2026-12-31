@@ -35,25 +35,43 @@ const resumeLd = [
     background-color: #f9f9f9;
     border: 1px solid #eee;
     border-radius: 8px;
-    padding: 20px;
+    padding: 1.5rem;
+    box-sizing: border-box;
   }
   .resume h1 {
     text-align: center;
     color: #333;
+    margin-bottom: 0.35rem;
   }
 
   .resume h3 {
     text-align: center;
+    margin-top: 1.5rem;
   }
   .resume h4 {
     text-align: center;
   }
 
+  .resume .resume-subtitle,
+  .resume .resume-contact {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .resume .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.6rem;
+    font-size: 0.92rem;
+  }
+
   .resume ul {
-    margin-left: 20px;
+    margin: 0.5rem 0 1rem 1.25rem;
+    padding: 0;
   }
   .resume li {
-    margin-bottom: 10px;
+    margin-bottom: 0.6rem;
   }
   .resume a {
     color: #007bff;
@@ -71,16 +89,31 @@ const resumeLd = [
   .resume .align-center {
     text-align: center;
   }
+  @media (max-width: 720px) {
+    .resume {
+      padding: 1.1rem 0.95rem;
+    }
+    .resume h1 {
+      font-size: 1.65rem;
+    }
+    .resume h3 {
+      font-size: 1.2rem;
+    }
+    .resume h4 {
+      font-size: 1.05rem;
+    }
+    .resume ul {
+      margin-left: 1.1rem;
+    }
+  }
 </style>
-  <main
-    class="resume container mx-auto px-4 py-10 max-w-3xl text-base leading-relaxed">
+  <section class="resume">
     <h1 class="text-3xl font-bold mb-4">Vijendra Kumar</h1>
-    <p class="text-gray-700">Senior Software Engineer <i>@ Apsona</i></p>
-    <p class="text-gray-600 mt-1">
-      📍 Bangalore, India | 📧 <a
-        href="mailto:vijevira@engineer.com"
-        class="text-blue-600">vijevira@engineer.com</a
-      > | 🌐 <a href="https://vijevira.in" class="text-blue-600">vijevira.in</a>
+    <p class="resume-subtitle text-gray-700">Senior Software Engineer <i>@ Apsona</i></p>
+    <p class="resume-contact text-gray-600 mt-1">
+      <span>📍 Bangalore, India</span>
+      <span>📧 <a href="mailto:vijevira@engineer.com" class="text-blue-600">vijevira@engineer.com</a></span>
+      <span>🌐 <a href="https://vijevira.in" class="text-blue-600">vijevira.in</a></span>
     </p>
 
     <section class="mt-8">
@@ -283,5 +316,5 @@ const resumeLd = [
       <h3 class="text-xl font-semibold mb-2">Interests</h3>
       <p class="align-center">Programming, Puzzles, Chess</p>
     </section>
-  </main>
+  </section>
 </Layout>

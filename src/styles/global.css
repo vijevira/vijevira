@@ -98,6 +98,8 @@ input {
 }
 table {
   width: 100%;
+  display: block;
+  overflow-x: auto;
 }
 img {
   max-width: 100%;
@@ -108,10 +110,13 @@ code {
   padding: 2px 5px;
   background-color: rgb(var(--gray-light));
   border-radius: 2px;
+  word-break: break-word;
 }
 pre {
   padding: 1.5em;
   border-radius: 8px;
+  max-width: 100%;
+  overflow-x: auto;
 }
 pre > code {
   all: unset;
@@ -128,10 +133,30 @@ hr {
 }
 @media (max-width: 720px) {
   body {
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.65;
   }
   main {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.25em 1em;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 1.85em;
+  }
+  h2 {
+    font-size: 1.45em;
+  }
+  h3 {
+    font-size: 1.25em;
+  }
+  h4 {
+    font-size: 1.1em;
+  }
+  pre {
     padding: 1em;
+    font-size: 0.85em;
   }
 }
 

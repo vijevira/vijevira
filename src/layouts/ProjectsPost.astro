@@ -40,9 +40,11 @@ const pageTitle = `${title} – ${SITE_NAME}`;
 		/>
 		<style>
 			main {
-				width: calc(100% - 2em);
+				width: 100%;
 				max-width: 100%;
 				margin: 0;
+				padding: 1.5em 1em;
+				box-sizing: border-box;
 			}
 			.hero-image {
 				width: 100%;
@@ -70,10 +72,24 @@ const pageTitle = `${title} – ${SITE_NAME}`;
 			}
 			.prose {
 				width: 720px;
-				max-width: calc(100% - 2em);
+				max-width: 100%;
 				margin: auto;
-				padding: 1em;
+				padding: 0.5em 0;
 				color: rgb(var(--gray-dark));
+				box-sizing: border-box;
+			}
+			@media (max-width: 720px) {
+				main {
+					padding: 1em 0.9em;
+				}
+				.hero-image.avatar img {
+					width: 160px;
+					height: 160px;
+					max-width: 160px;
+				}
+				.title {
+					padding: 0.75em 0 0.5em;
+				}
 			}
 			.prose :global(p) {
 				margin-top: 0;
