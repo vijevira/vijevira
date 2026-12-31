@@ -4,7 +4,7 @@ description: "Private long-distance couples app (Android & web companion) unitin
 pubDate: "2026-11-20"
 updatedDate: "2026-12-31"
 tags: ["Kotlin", "Jetpack Compose", "Glance Widgets", "TypeScript", "Node.js", "PostgreSQL", "WebSockets", "Firebase", "E2EE", "Android", "Play Store"]
-heroImage: "/projects-closrparty.svg"
+heroImage: "/projects-closrparty.png"
 ---
 
 ## 📌 Overview

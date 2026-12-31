@@ -4,7 +4,7 @@ description: "Interactive Spotify Wrapped–style developer year in review showc
 pubDate: "2026-12-11"
 updatedDate: "2026-12-21"
 tags: ["HTML", "CSS", "JavaScript", "Cloudflare Pages", "Responsive Design", "Accessibility", "AI"]
-heroImage: "/projects-2026-review.svg"
+heroImage: "/projects-2026-review.png"
 ---
 
 ## 📌 Overview

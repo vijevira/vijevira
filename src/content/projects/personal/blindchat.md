@@ -4,7 +4,7 @@ description: "WhatsApp-style messenger with end-to-end encrypted chats, media an
 pubDate: "2026-09-01"
 updatedDate: "2026-12-20"
 tags: ["React", "Vite", "Kotlin", "Jetpack Compose", "WebRTC", "E2EE", "ECDH", "HKDF", "AES-GCM", "Web Crypto", "WebSocket", "Android", "Play Store", "Cloudflare Workers", "FCM"]
-heroImage: "/projects-blindchat.svg"
+heroImage: "/projects-blindchat.png"
 ---
 
 ## 📌 Overview
