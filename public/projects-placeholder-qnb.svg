@@ -1,30 +1,7 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   version="1.1"
-   width="892.91339"
-   height="245.9055"
-   id="svg19164">
-  <defs
-     id="defs19166" />
-  <metadata
-     id="metadata19169">
-    <rdf:RDF>
-      <cc:Work
-         rdf:about="">
-        <dc:format>image/svg+xml</dc:format>
-        <dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <rect width="1200" height="600" fill="#ffffff"/>
+  <rect x="24" y="24" width="1152" height="552" rx="20" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <g transform="translate(153.5, 130) scale(1.0)">
   <g
      transform="translate(54.673298,-210.3548)"
      id="layer1">
@@ -95,4 +72,7 @@
       </g>
     </g>
   </g>
+
+  </g>
+  <text x="600" y="470" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="600" fill="#00295b">QCBIP · Qatar Central Bank Immediate Payment</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#1c1512"/>
@@ -16,9 +16,9 @@
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.35"/>
     </filter>
   </defs>
-
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <!-- Subtle grid texture -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <g transform="translate(200.00, 0) scale(2.00000)">
+    <!-- Subtle grid texture -->
   <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
     <path d="M40 0 V300 M120 0 V300 M200 0 V300 M280 0 V300 M360 0 V300"/>
     <path d="M0 40 H400 M0 100 H400 M0 160 H400 M0 220 H400"/>
@@ -44,4 +44,5 @@
   <!-- Title -->
   <text x="200" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#ffffff" letter-spacing="2">ALL PROJECTS</text>
   <text x="200" y="260" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#e0c9a6" letter-spacing="3">PORTFOLIO OVERVIEW</text>
+  </g>
 </svg>

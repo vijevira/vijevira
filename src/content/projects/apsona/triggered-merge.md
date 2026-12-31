@@ -3,7 +3,7 @@ title: "Apsona Triggered Merge"
 description: "End-to-end automation that triggers document generation from Salesforce record changes — spanning Apex triggers, platform events, AWS Lambda, license checks, merge execution, result delivery, and internal monitoring."
 pubDate: "2026-04-01"
 tags: ["Salesforce", "Apex", "Apsona", "AWS Lambda", "AWS API Gateway", "Platform Events", "Node.js", "Queueable", "Custom Settings", "LWC"]
-heroImage: "/apsona.png"
+heroImage: "/projects-triggered-merge.svg"
 ---
 
 ## 📌 Overview

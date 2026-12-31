@@ -1,4 +1,40 @@
 User-agent: *
 Allow: /
 
+# Search & AI assistant crawlers welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Machine-readable sitemaps & AI agent catalogs
+# LLMs summary: https://vijevira.in/llms.txt
+# LLMs full catalog: https://vijevira.in/llms-full.txt
+# AI XML catalog: https://vijevira.in/projects.xml
+# AI JSON catalog: https://vijevira.in/ai-index.json
 Sitemap: https://vijevira.in/sitemap-index.xml

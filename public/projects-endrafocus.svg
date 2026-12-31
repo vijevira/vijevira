@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <!-- EndraFocus brand guide: pure OLED black #000000, solid #F2F2F2 Focus Ring, zero gradients/shadows -->
-  <rect width="800" height="450" fill="#000000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  
+  <rect width="1200" height="600" fill="#000000"/>
+  <g transform="translate(66.67, 0) scale(1.33333)">
+    <!-- EndraFocus brand guide: pure OLED black #000000, solid #F2F2F2 Focus Ring, zero gradients/shadows -->
+  
   <rect x="24" y="24" width="752" height="402" rx="22" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
 
   <!-- Official Focus Ring tile + lockup (geometry: r=32, stroke=9, dot r=11 in 100x100 box) -->
@@ -15,4 +18,5 @@
 
   <text x="400" y="274" text-anchor="middle" fill="#F2F2F2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="500">Answer everyone. Open nothing.</text>
   <text x="400" y="314" text-anchor="middle" fill="#8A8A8A" font-family="ui-monospace, Menlo, monospace" font-size="14">Minimalist Android Launcher · Unified Per-Person Inbox · Room + SQLCipher</text>
+  </g>
 </svg>

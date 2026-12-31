@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <!-- Background -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#1e1b4b"/>
@@ -10,7 +9,11 @@
       <stop offset="100%" style="stop-color:#7c3aed"/>
     </linearGradient>
   </defs>
-  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <g transform="translate(200.00, 0) scale(2.00000)">
+    <!-- Background -->
+  
+  
 
   <!-- Dice 1 (large, center-left) -->
   <rect x="60" y="90" width="110" height="110" rx="18" fill="url(#diceGrad)" opacity="0.95"/>
@@ -42,4 +45,5 @@
   <!-- Title text -->
   <text x="200" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="white" letter-spacing="1">Cuff the Bluff</text>
   <text x="200" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#c4b5fd" letter-spacing="2">MULTIPLAYER DICE BLUFFING</text>
+  </g>
 </svg>

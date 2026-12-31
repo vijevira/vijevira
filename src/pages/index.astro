@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { getCollection } from "astro:content";
 import {
   SITE_TITLE,
   SITE_DESCRIPTION,
@@ -11,6 +12,26 @@ import {
   PERSON_ID,
   WEBSITE_ID,
 } from "../consts";
+import { PERSONAL_PROJECT_BY_ID } from "../data/projectsCatalog";
+
+const FEATURED_META: Record<string, { label: string; liveUrl?: string }> = {
+  "personal/chhakkadi-game": { label: "Chhakkadi", liveUrl: "https://chhakkadi.endra.in" },
+  "personal/closrparty": { label: "ClosrParty", liveUrl: "https://closr.party" },
+  "personal/endroid": { label: "Endroid" },
+  "personal/blindchat": { label: "BlindChat", liveUrl: "https://chat.endra.in" },
+  "personal/blindshare": { label: "BlindShare", liveUrl: "https://blindshare.in" },
+  "personal/wishly": { label: "Wishly", liveUrl: "https://wishly.cc.cd" },
+  "personal/crondeck": { label: "CronDeck", liveUrl: "https://crondeck.cc.cd" },
+  "personal/zyvora": { label: "Zyvora", liveUrl: "https://zyvora.endra.in" },
+};
+
+const FEATURED_ORDER = Object.keys(FEATURED_META);
+const allProjects = await getCollection("projects");
+const byId = new Map(allProjects.map((p) => [p.id, p]));
+const featuredProjects = FEATURED_ORDER.map((id) => {
+  const post = byId.get(id);
+  return post ? { post, ...FEATURED_META[id] } : null;
+}).filter((item): item is NonNullable<typeof item> => item !== null);
 
 // Single source of truth for the Person entity. Other pages reference
 // PERSON_ID / WEBSITE_ID instead of duplicating these nodes.
@@ -70,6 +91,34 @@ const websiteLd = {
   publisher: { "@id": PERSON_ID },
   author: { "@id": PERSON_ID },
 };
+
+const featuredListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Free Personal Software & Games by Vijendra Kumar",
+  itemListElement: featuredProjects.map(({ post, label, liveUrl }, index) => {
+    const meta = PERSONAL_PROJECT_BY_ID.get(post.id);
+    return {
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "SoftwareApplication",
+        name: label,
+        description: post.data.description,
+        url: liveUrl ?? `${SITE_URL}/projects/${post.id}/`,
+        applicationCategory: meta?.applicationCategory ?? "WebApplication",
+        operatingSystem: meta?.operatingSystem ?? "Web",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        author: { "@id": PERSON_ID },
+      },
+    };
+  }),
+};
 ---
 
 <!doctype html>
@@ -79,8 +128,101 @@ const websiteLd = {
       title={SITE_TITLE}
       description={SITE_DESCRIPTION}
       image="/profile.png"
-      structuredData={[personLd, profilePageLd, websiteLd]}
+      structuredData={[personLd, profilePageLd, websiteLd, featuredListLd]}
     />
+    <style>
+      .featured-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+      }
+      .featured-header h3 {
+        margin: 0;
+      }
+      .featured-all-link {
+        font-size: 0.9rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .featured-all-link:hover {
+        text-decoration: underline;
+      }
+      .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+      }
+      .featured-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgb(var(--gray-light));
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .featured-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--box-shadow);
+      }
+      .featured-thumb-link {
+        display: block;
+      }
+      .featured-thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        display: block;
+        border-radius: 0;
+      }
+      .featured-body {
+        padding: 0.85rem 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        flex: 1;
+      }
+      .featured-title-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .featured-title {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: rgb(var(--black));
+        text-decoration: none;
+      }
+      .featured-title:hover {
+        color: var(--accent);
+      }
+      .featured-live {
+        font-size: 0.78rem;
+        color: var(--accent);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .featured-live:hover {
+        text-decoration: underline;
+      }
+      .featured-desc {
+        margin: 0;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: rgb(var(--gray));
+      }
+      @media (max-width: 640px) {
+        .featured-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
     <Header />
@@ -112,6 +254,38 @@ const websiteLd = {
         <li>HashiCorp Vault, Salesforce, AWS Lambda/SQS</li>
         <li>Cloudflare Workers, Durable Objects, Docker, Turborepo</li>
       </ul>
+
+      <div class="featured-header">
+        <h3>🚀 Highlighted Personal Projects</h3>
+        <a class="featured-all-link" href="/projects">All projects →</a>
+      </div>
+      <div class="featured-grid">
+        {featuredProjects.map(({ post, label, liveUrl }) => (
+          <article class="featured-card">
+            <a class="featured-thumb-link" href={`/projects/${post.id}/`}>
+              <img
+                class="featured-thumb"
+                src={post.data.heroImage}
+                alt={post.data.title}
+                width={720}
+                height={360}
+                loading="lazy"
+              />
+            </a>
+            <div class="featured-body">
+              <div class="featured-title-row">
+                <a class="featured-title" href={`/projects/${post.id}/`}>{label}</a>
+                {liveUrl && (
+                  <a class="featured-live" href={liveUrl} target="_blank" rel="noopener noreferrer">
+                    Live ↗
+                  </a>
+                )}
+              </div>
+              <p class="featured-desc">{post.data.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
 
       <h3>🔗 Explore</h3>
       <ul>

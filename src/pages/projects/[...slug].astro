@@ -1,8 +1,8 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import ProjectsPost from '../../layouts/ProjectsPost.astro';
-import { render } from 'astro:content';
-import { PERSON_ID, WEBSITE_ID } from '../../consts';
+import { PERSON_ID, WEBSITE_ID, SITE_URL } from '../../consts';
+import { PERSONAL_PROJECT_BY_ID } from '../../data/projectsCatalog';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('projects');
@@ -17,25 +17,87 @@ const post = Astro.props;
 const { Content } = await render(post);
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const imageUrl = post.data.heroImage
+	? new URL(post.data.heroImage, Astro.site).toString()
+	: undefined;
+const catalogMeta = PERSONAL_PROJECT_BY_ID.get(post.id);
 
-// References the Person node published on the homepage rather than
-// duplicating it here.
-const creativeWorkLd = {
+const sameAsLinks = catalogMeta
+	? [
+			catalogMeta.liveUrl,
+			catalogMeta.companionUrl,
+			catalogMeta.playStoreUrl,
+			catalogMeta.repoUrl,
+		].filter((u): u is string => Boolean(u))
+	: [];
+
+const primaryLd = catalogMeta
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'SoftwareApplication',
+			name: catalogMeta.name,
+			headline: post.data.title,
+			description: post.data.description,
+			url: catalogMeta.liveUrl ?? pageUrl,
+			mainEntityOfPage: pageUrl,
+			applicationCategory: catalogMeta.applicationCategory,
+			operatingSystem: catalogMeta.operatingSystem,
+			isAccessibleForFree: true,
+			offers: {
+				'@type': 'Offer',
+				price: '0',
+				priceCurrency: 'USD',
+				availability: 'https://schema.org/InStock',
+			},
+			keywords: catalogMeta.stack.join(', '),
+			...(imageUrl && { image: imageUrl }),
+			...(catalogMeta.repoUrl && { codeRepository: catalogMeta.repoUrl }),
+			...(catalogMeta.playStoreUrl && { downloadUrl: catalogMeta.playStoreUrl }),
+			...(sameAsLinks.length > 0 && { sameAs: sameAsLinks }),
+			datePublished: post.data.pubDate.toISOString(),
+			dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+			author: { '@id': PERSON_ID },
+			isPartOf: { '@id': WEBSITE_ID },
+		}
+	: {
+			'@context': 'https://schema.org',
+			'@type': 'CreativeWork',
+			headline: post.data.title,
+			description: post.data.description,
+			url: pageUrl,
+			...(imageUrl && { image: imageUrl }),
+			datePublished: post.data.pubDate.toISOString(),
+			dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+			author: { '@id': PERSON_ID },
+			isPartOf: { '@id': WEBSITE_ID },
+		};
+
+const breadcrumbLd = {
 	'@context': 'https://schema.org',
-	'@type': 'CreativeWork',
-	headline: post.data.title,
-	description: post.data.description,
-	url: pageUrl,
-	...(post.data.heroImage && {
-		image: new URL(post.data.heroImage, Astro.site).toString(),
-	}),
-	datePublished: post.data.pubDate.toISOString(),
-	dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
-	author: { '@id': PERSON_ID },
-	isPartOf: { '@id': WEBSITE_ID },
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{
+			'@type': 'ListItem',
+			position: 1,
+			name: 'Home',
+			item: SITE_URL,
+		},
+		{
+			'@type': 'ListItem',
+			position: 2,
+			name: 'Projects',
+			item: `${SITE_URL}/projects/`,
+		},
+		{
+			'@type': 'ListItem',
+			position: 3,
+			name: post.data.title,
+			item: pageUrl,
+		},
+	],
 };
 ---
 
-<ProjectsPost {...post.data} structuredData={creativeWorkLd}>
+<ProjectsPost {...post.data} structuredData={[primaryLd, breadcrumbLd]}>
 	<Content />
 </ProjectsPost>

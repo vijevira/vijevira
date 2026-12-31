@@ -30,10 +30,10 @@ const jsonLdBlocks = structuredData
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.svg" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.svg" />
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32x32.svg" />
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16x16.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" sizes="512x512" href="/favicon.svg" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="alternate icon" href="/favicon.ico" />
@@ -41,8 +41,15 @@ const jsonLdBlocks = structuredData
 <meta name="apple-mobile-web-app-title" content="vijevira" />
 <link rel="manifest" href="/site.webmanifest" />
 
+<!-- Feeds & AI Agent Discovery -->
+<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+<link rel="alternate" type="application/xml" title="AI Agent Free Projects Catalog" href="/projects.xml" />
+<link rel="alternate" type="application/json" title="AI Agent Projects JSON" href="/ai-index.json" />
+<link rel="alternate" type="text/markdown" title="LLMs Summary" href="/llms.txt" />
+<link rel="alternate" type="text/markdown" title="LLMs Full Catalog" href="/llms-full.txt" />
+
 <!-- Site-wide SEO Metadata -->
-<meta name="keywords" content="Vijendra Kumar, vijevira, vijevirat, software engineer India, Kumar Vijendra Singh, Vijendra Kumar Software Engineer, Vijendra Kumar TCS, Vijendra Kumar Apsona, Vijendra Kumar Pratishthan, Vijendra Backend Developer, Vijendra Node.js, Vijendra Python developer, Webflow developer, AI prompt engineer, Vijendra Kumar Portfolio, vijendra payment systems engineer, open source contributor, tech blog India" />
+<meta name="keywords" content="Vijendra Kumar, vijevira, vijevirat, software engineer India, senior backend developer, Node.js, TypeScript, Cloudflare Workers, Durable Objects, Chhakkadi card game, ClosrParty, BlindChat E2EE messenger, BlindShare P2P, CronDeck cron service, Wishly, Zyvora, WatchTower, OmniChat, EndraEcho, Endroid, free web apps, free Android apps" />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 <meta name="language" content="English" />
 <meta name="revisit-after" content="7 days" />
@@ -65,17 +72,17 @@ const jsonLdBlocks = structuredData
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={new URL(image, canonicalURL)} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, canonicalURL)} />
 
 <!-- Structured Data (JSON-LD) -->
 {jsonLdBlocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}

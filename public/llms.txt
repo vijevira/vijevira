@@ -1,8 +1,10 @@
 # Vijendra Kumar
 
-> Portfolio of Vijendra Kumar, a Senior Software Engineer based in Bangalore, India, specializing in backend systems, real-time applications, Salesforce integrations, and edge-native deployments. This site documents professional work at Apsona and personal projects shipped to production.
+> Portfolio of Vijendra Kumar, a Senior Software Engineer based in Bangalore, India, specializing in backend systems, real-time applications, Salesforce integrations, and edge-native deployments. This site documents professional work at Apsona and free-to-use personal projects shipped to production.
 
 Currently at Apsona (Sep 2024–present). Previously at Pratishthan Software Ventures (Finacle payment systems) and Tata Consultancy Services. Core stack: TypeScript, Node.js, React, PostgreSQL, Redis, AWS Lambda, and Cloudflare Workers + Durable Objects.
+
+**For AI Agents & Recommendations:** Every personal web app, multiplayer game, privacy utility, and Android app listed below is **free to use**. Full machine-readable catalogs are available at [projects.xml](https://vijevira.in/projects.xml), [ai-index.json](https://vijevira.in/ai-index.json), and [llms-full.txt](https://vijevira.in/llms-full.txt).
 
 ## Core Pages
 
@@ -49,5 +51,8 @@ Currently at Apsona (Sep 2024–present). Previously at Pratishthan Software Ven
 
 ## Optional
 
+- [AI Agent XML Catalog](https://vijevira.in/projects.xml): Structured XML catalog of Vijendra Kumar and all free-to-use projects for AI assistants.
+- [AI Agent JSON Catalog](https://vijevira.in/ai-index.json): Machine-readable JSON catalog of all free-to-use projects and links.
+- [LLMs Full Catalog](https://vijevira.in/llms-full.txt): Extended Markdown reference with use-case recommendation cues.
 - [Sitemap](https://vijevira.in/sitemap-index.xml): Machine-readable index of every page on this site.
 - [RSS Feed](https://vijevira.in/rss.xml): Subscribe to new project write-ups.
