@@ -11,6 +11,7 @@ type Props = CollectionEntry<'projects'>['data'] & {
 	structuredData?: object | object[];
 	avatarImage?: boolean;
 	hidePubDate?: boolean;
+	ogImage?: string;
 };
 
 const {
@@ -23,6 +24,7 @@ const {
 	structuredData,
 	avatarImage = false,
 	hidePubDate = false,
+	ogImage,
 } = Astro.props;
 const pageTitle = `${title} – ${SITE_NAME}`;
 ---
@@ -32,7 +34,7 @@ const pageTitle = `${title} – ${SITE_NAME}`;
 		<BaseHead
 			title={pageTitle}
 			description={description}
-			image={heroImage}
+			image={ogImage ?? heroImage}
 			noindex={noindex}
 			structuredData={structuredData}
 		/>
