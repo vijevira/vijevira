@@ -14,6 +14,9 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
@@ -23,7 +26,19 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
 User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: meta-externalagent
 Allow: /
 
 User-agent: Amazonbot
@@ -33,8 +48,10 @@ User-agent: CCBot
 Allow: /
 
 # Machine-readable sitemaps & AI agent catalogs
+# Agent card: https://vijevira.in/.well-known/agent.json
 # LLMs summary: https://vijevira.in/llms.txt
 # LLMs full catalog: https://vijevira.in/llms-full.txt
 # AI XML catalog: https://vijevira.in/projects.xml
 # AI JSON catalog: https://vijevira.in/ai-index.json
+# JSON Feed: https://vijevira.in/feed.json
 Sitemap: https://vijevira.in/sitemap-index.xml

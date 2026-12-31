@@ -7,6 +7,7 @@
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Link: </llms.txt>; rel="alternate"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown", </projects.xml>; rel="alternate"; type="application/xml", </ai-index.json>; rel="alternate"; type="application/json", </feed.json>; rel="alternate"; type="application/feed+json", </.well-known/agent.json>; rel="agent"
 
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
@@ -21,5 +22,13 @@
   Cache-Control: public, max-age=3600
 
 /ai-index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/agent.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600

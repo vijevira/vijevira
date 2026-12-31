@@ -49,6 +49,15 @@ const personLd = {
   },
   description: SITE_DESCRIPTION,
   url: SITE_URL,
+  email: "mailto:vijevira@engineer.com",
+  homeLocation: {
+    "@type": "Place",
+    name: "Bangalore, India",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University Institute of Technology, The University of Burdwan",
+  },
   image: `${SITE_URL}/profile.png`,
   sameAs: [
     "https://github.com/vijevira",
@@ -87,6 +96,7 @@ const websiteLd = {
   "@id": WEBSITE_ID,
   url: SITE_URL,
   name: SITE_NAME,
+  inLanguage: "en",
   description: SITE_DESCRIPTION,
   publisher: { "@id": PERSON_ID },
   author: { "@id": PERSON_ID },
@@ -127,7 +137,7 @@ const featuredListLd = {
     <BaseHead
       title={SITE_TITLE}
       description={SITE_DESCRIPTION}
-      image="/profile.png"
+      image="/og-portfolio.png"
       structuredData={[personLd, profilePageLd, websiteLd, featuredListLd]}
     />
     <style>

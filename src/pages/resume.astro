@@ -1,11 +1,34 @@
 ---
 import Layout from "../layouts/ProjectsPost.astro";
+import { SITE_URL, PERSON_ID } from "../consts";
+
+const resumeLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${SITE_URL}/resume/`,
+    name: "Resume – Vijendra Kumar (Vijevira)",
+    mainEntity: { "@id": PERSON_ID },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Resume", item: `${SITE_URL}/resume/` },
+    ],
+  },
+];
 ---
 
 <Layout
   title="Resume"
-  description="Resume of Vijendra Kumar, a Senior Software Engineer with expertise in backend development, AI systems, and payment integrations."
+  description="Resume of Vijendra Kumar (Vijevira), Senior Software Engineer at Apsona specializing in backend engineering, Salesforce automation, real-time banking payment systems, and AI tooling."
   pubDate={new Date("June 22 2025")}
+  updatedDate={new Date("December 31 2026")}
+  heroImage="/og-portfolio.png"
+  hidePubDate={true}
+  structuredData={resumeLd}
 >
 <style> 
   .resume {
@@ -57,7 +80,7 @@ import Layout from "../layouts/ProjectsPost.astro";
       📍 Bangalore, India | 📧 <a
         href="mailto:vijevira@engineer.com"
         class="text-blue-600">vijevira@engineer.com</a
-      > | 🌐 <a href="http://vijevira.in" class="text-blue-600">vijevira.in</a>
+      > | 🌐 <a href="https://vijevira.in" class="text-blue-600">vijevira.in</a>
     </p>
 
     <section class="mt-8">
