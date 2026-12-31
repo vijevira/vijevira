@@ -65,21 +65,28 @@ import { Image } from "astro:assets";
   h2 {
     margin: 0;
     font-size: 1em;
+    display: flex;
+    align-items: center;
   }
 
   h2 a,
   h2 a.active {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65em 0.25em;
     text-decoration: none;
   }
+  h2 img {
+    display: block;
+  }
   nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    row-gap: 0.25em;
+    column-gap: 1rem;
   }
   nav a {
-    padding: 1em 0.5em;
+    padding: 0.9em 0.65em;
     color: var(--black);
     border-bottom: 4px solid transparent;
     text-decoration: none;
@@ -92,6 +99,7 @@ import { Image } from "astro:assets";
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 0.25rem;
   }
   .nav-toggle {
     display: none;
@@ -112,11 +120,24 @@ import { Image } from "astro:assets";
   .nav-toggle[aria-expanded="true"] .icon-close {
     display: block;
   }
-  .social-links,
-  .social-links a {
+  .social-links {
     display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65em 0.25em;
   }
   @media (max-width: 720px) {
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      row-gap: 0.25em;
+    }
     .nav-toggle {
       display: flex;
     }

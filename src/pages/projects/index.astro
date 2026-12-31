@@ -45,59 +45,117 @@ const collectionPageLd = {
 			ul {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 2rem;
+				align-items: stretch;
+				gap: 1.5rem;
 				list-style-type: none;
 				margin: 0;
 				padding: 0;
 			}
 			ul li {
-				width: calc(50% - 1rem);
+				width: calc(50% - 0.75rem);
+				display: flex;
 			}
 			ul li * {
 				text-decoration: none;
-				transition: 0.2s ease;
+				transition: 0.18s ease;
 			}
 			ul li:first-child {
 				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
+				margin-bottom: 0.5rem;
 			}
 			ul li:first-child img {
 				width: 100%;
 			}
+			ul li:first-child .card-meta {
+				padding: 1rem 1.25rem;
+				flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.25rem;
+			}
+			ul li:first-child .featured-copy {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+				min-width: 0;
+			}
 			ul li:first-child .title {
-				font-size: 2.369rem;
+				font-size: 1.35rem;
+			}
+			.featured-desc {
+				margin: 0;
+				font-size: 0.92rem;
+				line-height: 1.45;
+				color: rgb(var(--gray));
+			}
+			.featured-aside {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-end;
+				gap: 0.35rem;
+				flex-shrink: 0;
+			}
+			.featured-cta {
+				display: inline-flex;
+				align-items: center;
+				padding: 0.35rem 0.8rem;
+				border-radius: 999px;
+				font-size: 0.85rem;
+				font-weight: 700;
+				color: var(--accent);
+				background: rgba(35, 55, 255, 0.08);
+				white-space: nowrap;
+			}
+			ul li:first-child a:hover .featured-cta {
+				background: var(--accent);
+				color: #fff;
 			}
 			ul li img {
 				width: 100%;
 				height: auto;
 				aspect-ratio: 2 / 1;
 				object-fit: cover;
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
+				display: block;
+				margin: 0;
+				border-radius: 0;
 			}
 			ul li a {
-				display: block;
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				background: #fff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				overflow: hidden;
+			}
+			.card-meta {
+				padding: 0.85rem 1rem 1rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.3rem;
 			}
 			.title {
 				margin: 0;
 				color: rgb(var(--black));
-				line-height: 1;
+				line-height: 1.25;
 			}
 			.date {
 				margin: 0;
+				font-size: 0.9rem;
 				color: rgb(var(--gray));
+			}
+			ul li a:hover {
+				transform: translateY(-2px);
+				border-color: rgba(var(--gray), 0.45);
+				box-shadow: 0 8px 20px rgba(var(--black), 0.08);
 			}
 			ul li a:hover h4,
 			ul li a:hover .date {
 				color: rgb(var(--accent));
 			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
 			@media (max-width: 720px) {
 				ul {
-					gap: 0.5em;
+					gap: 1rem;
 				}
 				ul li {
 					width: 100%;
@@ -105,9 +163,22 @@ const collectionPageLd = {
 				}
 				ul li:first-child {
 					margin-bottom: 0;
+					text-align: left;
+				}
+				ul li:first-child .card-meta {
+					padding: 0.9rem 1rem;
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 0.65rem;
 				}
 				ul li:first-child .title {
-					font-size: 1.563em;
+					font-size: 1.2rem;
+				}
+				.featured-aside {
+					width: 100%;
+					flex-direction: row;
+					align-items: center;
+					justify-content: space-between;
 				}
 			}
 		</style>
@@ -118,19 +189,41 @@ const collectionPageLd = {
 			<section>
 				<ul>
 					{
-						posts.map((post) => (
+						posts.map((post, index) => (
 							<li>
 								<a href={`/projects/${post.id}/`}>
 									<img width={720} height={360} src={post.data.heroImage} alt={post.data.title} />
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										{post.data.hidePubDate && 'Updated '}
-										<FormattedDate
-											date={post.data.hidePubDate
-												? (post.data.updatedDate ?? post.data.pubDate)
-												: post.data.pubDate}
-										/>
-									</p>
+									{index === 0 ? (
+										<div class="card-meta">
+											<div class="featured-copy">
+												<h4 class="title">{post.data.title}</h4>
+												<p class="featured-desc">{post.data.description}</p>
+											</div>
+											<div class="featured-aside">
+												<span class="featured-cta">Browse index &rarr;</span>
+												<p class="date">
+													{post.data.hidePubDate && 'Updated '}
+													<FormattedDate
+														date={post.data.hidePubDate
+															? (post.data.updatedDate ?? post.data.pubDate)
+															: post.data.pubDate}
+													/>
+												</p>
+											</div>
+										</div>
+									) : (
+										<div class="card-meta">
+											<h4 class="title">{post.data.title}</h4>
+											<p class="date">
+												{post.data.hidePubDate && 'Updated '}
+												<FormattedDate
+													date={post.data.hidePubDate
+														? (post.data.updatedDate ?? post.data.pubDate)
+														: post.data.pubDate}
+												/>
+											</p>
+										</div>
+									)}
 								</a>
 							</li>
 						))
